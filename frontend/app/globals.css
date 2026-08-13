@@ -1,0 +1,107 @@
+@import 'tailwindcss';
+@import '../node_modules/tw-animate-css/dist/tw-animate.css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted-foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-brand-light: var(--brand-light);
+  --color-mint: var(--mint);
+  --color-ink: var(--ink);
+  --color-surface: var(--surface);
+  --color-line: var(--line);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
+  --font-mono: var(--font-mono-family);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+}
+
+:root {
+  color-scheme: light;
+  --background: oklch(0.985 0.006 185);
+  --foreground: oklch(0.2 0.04 235);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.2 0.04 235);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.2 0.04 235);
+  --primary: oklch(0.46 0.12 183);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.95 0.02 180);
+  --secondary-foreground: oklch(0.3 0.06 220);
+  --muted-foreground: oklch(0.48 0.035 225);
+  --accent: oklch(0.94 0.035 180);
+  --accent-foreground: oklch(0.3 0.06 220);
+  --destructive: oklch(0.58 0.22 25);
+  --border: oklch(0.92 0.015 190);
+  --input: oklch(0.92 0.015 190);
+  --ring: oklch(0.46 0.12 183);
+  --brand: oklch(0.46 0.12 183);
+  --brand-foreground: oklch(0.99 0.01 180);
+  --brand-light: oklch(0.74 0.13 178);
+  --mint: oklch(0.94 0.04 180);
+  --ink: oklch(0.2 0.04 235);
+  --surface: oklch(0.97 0.012 190);
+  --line: oklch(0.9 0.02 190);
+  --radius: 0.75rem;
+  --font-body: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+  --font-mono-family: 'DM Mono', ui-monospace, monospace;
+}
+
+@layer base {
+  * { @apply border-line outline-ring/50; }
+  html { scroll-behavior: smooth; }
+  body { @apply bg-background text-foreground; font-family: var(--font-body); }
+  button, a { -webkit-tap-highlight-color: transparent; }
+}
+
+@layer components {
+  .font-display { font-family: var(--font-display); }
+  .font-mono { font-family: var(--font-mono-family); }
+  .hero-grid { background: radial-gradient(circle at 76% 28%, color-mix(in oklab, var(--brand) 9%, transparent), transparent 30%), linear-gradient(135deg, var(--surface), var(--background) 58%, var(--mint)); }
+  .nav-link { @apply text-xs font-semibold text-muted transition-colors hover:text-brand; }
+  .nav-active { @apply text-brand; }
+  .button-primary { @apply inline-flex items-center justify-center gap-2 rounded-xl bg-brand px-4 py-2.5 text-xs font-bold text-brand-foreground shadow-brand transition-all hover:-translate-y-0.5 hover:brightness-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand; }
+  .button-secondary { @apply inline-flex items-center justify-center gap-2 rounded-xl border border-line bg-card px-4 py-2.5 text-xs font-bold text-ink transition-all hover:-translate-y-0.5 hover:border-brand/40 hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand; }
+  .button-ghost { @apply rounded-xl px-3 py-2 text-xs font-bold text-muted transition-colors hover:bg-mint hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand; }
+  .button-large { @apply rounded-xl px-5 py-3.5 text-sm; }
+  .auth-input { @apply block h-12 w-full rounded-xl border border-line bg-card px-4 text-sm text-ink shadow-sm outline-none transition placeholder:text-muted/70 focus:border-brand focus:ring-4 focus:ring-brand/10; }
+  .eyebrow { @apply flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.17em] text-brand; }
+  .section-title { @apply font-display text-4xl font-bold leading-[1.05] tracking-[-0.06em] text-ink sm:text-5xl; }
+  .section-copy { @apply text-base leading-7 text-muted; }
+  .feature-card { @apply rounded-2xl border border-line bg-background p-6 transition-all hover:-translate-y-1 hover:border-brand/25; box-shadow: 0 22px 60px -30px color-mix(in oklab, var(--ink) 28%, transparent); }
+  .feature-card-highlight { @apply bg-mint/55; }
+  .feature-icon { @apply flex size-11 items-center justify-center rounded-xl bg-card text-brand shadow-sm; }
+  .step-card { @apply rounded-2xl border border-line bg-card p-6 transition-colors hover:border-brand/30; }
+}
+
+@layer utilities {
+  .shadow-panel { box-shadow: 0 22px 60px -30px color-mix(in oklab, var(--ink) 28%, transparent); }
+  .shadow-float { box-shadow: 0 20px 45px -18px color-mix(in oklab, var(--ink) 30%, transparent); }
+  .shadow-brand { box-shadow: 0 12px 25px -15px color-mix(in oklab, var(--brand) 75%, transparent); }
+}

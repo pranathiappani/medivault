@@ -1,0 +1,6 @@
+temp_zip*
+node_modules/
+.next/
+target/
+.idea/
+*.log

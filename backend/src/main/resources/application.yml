@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: medivault-backend
+
+  datasource:
+    # Adding createDatabaseIfNotExist=true so we don't have to manually create the DB
+    url: jdbc:mysql://localhost:3306/medivault_db?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      # 'update' automatically updates the schema based on our Java Entities. 
+      # Note: In a real production env, this is set to 'validate' and we use Flyway or Liquibase for migrations.
+      ddl-auto: update
+    show-sql: true # Helpful for learning and debugging
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.MySQLDialect
